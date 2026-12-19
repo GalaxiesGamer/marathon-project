@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marathon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --red:#ff3b30; --orange:#ff9500; --dark:#0f1115; --card:#181b22; --text:#f2f2f2; --muted:#9aa0ac; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Poppins',sans-serif; background:var(--dark); color:var(--text); line-height:1.6; overflow-x:hidden; }
+
+    /* NAV */
+    nav { position:fixed; top:0; width:100%; display:flex; justify-content:space-between; align-items:center;
+      padding:16px 6%; z-index:10; backdrop-filter:blur(10px); background:rgba(15,17,21,.6); }
+    nav .logo { font-weight:800; font-size:1.2rem; background:linear-gradient(90deg,var(--red),var(--orange));
+      -webkit-background-clip:text; background-clip:text; color:transparent; }
+    nav a { color:var(--text); text-decoration:none; margin-left:22px; font-size:.9rem; opacity:.8; transition:.3s; }
+    nav a:hover { opacity:1; color:var(--orange); }
+
+    /* HERO */
+    .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+      text-align:center; padding:120px 6% 60px; position:relative; overflow:hidden;
+      background:linear-gradient(135deg,#1a0a0a,#0f1115,#1f1305); background-size:300% 300%; animation:bg 12s ease infinite; }
+    @keyframes bg { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    .orb { position:absolute; border-radius:50%; filter:blur(80px); opacity:.35; animation:float 9s ease-in-out infinite; }
+    .orb.one { width:320px; height:320px; background:var(--red); top:10%; left:-5%; }
+    .orb.two { width:260px; height:260px; background:var(--orange); bottom:5%; right:-5%; animation-delay:3s; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-40px)} }
+    .hero > * { position:relative; z-index:1; }
+    .hero h1 { font-size:clamp(2.4rem,7vw,5rem); font-weight:800; line-height:1.1; animation:rise .9s ease both; }
+    .hero h1 span { background:linear-gradient(90deg,var(--red),var(--orange)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .hero .tagline { margin-top:14px; color:var(--muted); font-size:1.1rem; animation:rise .9s .2s ease both; }
+    .hero .meta { margin-top:10px; font-weight:600; animation:rise .9s .35s ease both; }
+    @keyframes rise { from{opacity:0; transform:translateY(30px)} to{opacity:1; transform:none} }
+
+    /* COUNTDOWN */
+    .countdown { display:flex; gap:14px; margin-top:34px; animation:rise .9s .5s ease both; }
+    .countdown div { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:14px 18px; min-width:78px; }
+    .countdown b { display:block; font-size:1.8rem; }
+    .countdown small { color:var(--muted); font-size:.7rem; text-transform:uppercase; letter-spacing:1px; }
+
+    /* BUTTON */
+    .btn { display:inline-block; margin-top:34px; padding:15px 38px; border-radius:50px; color:#fff; text-decoration:none; font-weight:600;
+      background:linear-gradient(90deg,var(--red),var(--orange)); box-shadow:0 8px 30px rgba(255,59,48,.4);
+      transition:.3s; animation:rise .9s .65s ease both, pulse 2.2s 1.6s infinite; }
+    .btn:hover { transform:translateY(-4px) scale(1.04); }
+    .btn.closed { background:#444; box-shadow:none; pointer-events:none; animation:rise .9s .65s ease both; }
+    @keyframes pulse { 0%,100%{box-shadow:0 8px 30px rgba(255,59,48,.4)} 50%{box-shadow:0 8px 45px rgba(255,149,0,.7)} }
+
+    /* RUNNER ANIMATION */
+    .track { position:absolute; bottom:18px; left:0; width:100%; height:4px; background:rgba(255,255,255,.08); }
+    .runner { position:absolute; bottom:6px; font-size:2rem; animation:run 9s linear infinite; }
+    @keyframes run { from{left:-60px} to{left:105%} }
+
+    /* SECTIONS */
+    section { max-width:1000px; margin:0 auto; padding:80px 6%; }
+    section h2 { font-size:2rem; margin-bottom:30px; }
+    section h2 span { color:var(--orange); }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+    .card { background:var(--card); padding:28px; border-radius:18px; border:1px solid rgba(255,255,255,.06); transition:.35s; }
+    .card:hover { transform:translateY(-8px); border-color:var(--orange); box-shadow:0 14px 40px rgba(255,149,0,.15); }
+    .card h3 { font-size:1.2rem; margin-bottom:10px; }
+    .card p { color:var(--muted); font-size:.95rem; }
+    .updates { list-style:none; }
+    .updates li { background:var(--card); padding:16px 20px; border-radius:12px; margin-bottom:12px; border-left:4px solid var(--red); transition:.3s; }
+    .updates li:hover { transform:translateX(8px); }
+
+    /* GALLERY */
+    .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
+    .gallery .item { overflow:hidden; border-radius:16px; aspect-ratio:4/3; background:var(--card); cursor:pointer; }
+    .gallery img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
+    .gallery .item:hover img { transform:scale(1.12); }
+    .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:50; padding:20px; }
+    .lightbox.open { display:flex; animation:rise .3s ease; }
+    .lightbox img { max-width:100%; max-height:90vh; border-radius:12px; }
+    .lightbox span { position:absolute; top:18px; right:26px; font-size:2.4rem; cursor:pointer; color:#fff; }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity:0; transform:translateY(40px); transition:all .8s ease; }
+    .reveal.show { opacity:1; transform:none; }
+
+    footer { text-align:center; padding:40px 6%; color:var(--muted); border-top:1px solid rgba(255,255,255,.06); }
+    @media (max-width:600px){ nav a{display:none} .countdown div{min-width:62px;padding:10px 12px} }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo" id="logo">MARATHON</div>
+    <div><a href="#categories">Categories</a><a href="#gallery">Gallery</a><a href="#updates">Updates</a><a href="#contact">Contact</a></div>
+  </nav>
+
+  <div class="hero">
+    <div class="orb one"></div><div class="orb two"></div>
+    <h1 id="eventName">Loading...</h1>
+    <p class="tagline" id="tagline"></p>
+    <p class="meta"><span id="date"></span> &nbsp;|&nbsp; <span id="venue"></span></p>
+
+    <div class="countdown" id="countdown">
+      <div><b id="cd-d">0</b><small>Days</small></div>
+      <div><b id="cd-h">0</b><small>Hours</small></div>
+      <div><b id="cd-m">0</b><small>Mins</small></div>
+      <div><b id="cd-s">0</b><small>Secs</small></div>
+    </div>
+
+    <a id="regBtn" class="btn" href="#">Register Now</a>
+
+    <div class="track"><div class="runner">🏃</div></div>
+  </div>
+
+  <section id="categories">
+    <h2 class="reveal">Race <span>Categories</span></h2>
+    <div class="cards" id="catCards"></div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="reveal">Photo <span>Gallery</span></h2>
+    <div class="gallery" id="galleryGrid"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox"><span>&times;</span><img id="lightboxImg" alt=""></div>
+
+  <section id="updates">
+    <h2 class="reveal">Important <span>Updates</span></h2>
+    <ul class="updates" id="updateList"></ul>
+  </section>
+
+  <section id="contact">
+    <h2 class="reveal">Contact <span>Us</span></h2>
+    <p class="reveal" id="contactText"></p>
+  </section>
+
+  <footer id="footer"></footer>
+
+  <script>
+    // Saara content data.json se aata hai. Changes sirf data.json mein karo.
+    function reveal() {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); }), { threshold:.15 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }
+
+    fetch('data.json').then(r => r.json()).then(d => {
+      document.title = d.eventName;
+      document.getElementById('logo').textContent = d.eventName.toUpperCase();
+      document.getElementById('eventName').innerHTML = d.eventName.replace(/(\S+)$/, '<span>$1</span>');
+      document.getElementById('tagline').textContent = d.tagline;
+      document.getElementById('date').textContent = d.date;
+      document.getElementById('venue').textContent = d.venue;
+
+      const btn = document.getElementById('regBtn');
+      if (d.registrationOpen) { btn.href = d.registrationLink; btn.textContent = 'Register Now'; }
+      else { btn.textContent = 'Registration Closed'; btn.classList.add('closed'); }
+
+      document.getElementById('catCards').innerHTML = d.categories.map(c =>
+        `<div class="card reveal"><h3>${c.name}</h3><p>Fee: ${c.fee}</p><p>Start: ${c.startTime}</p></div>`).join('');
+      document.getElementById('updateList').innerHTML = d.updates.map(u => `<li class="reveal">${u}</li>`).join('');
+      document.getElementById('contactText').textContent = d.contact;
+      document.getElementById('footer').textContent = d.footer;
+
+      // Hero background image (optional): data.json mein "heroImage"
+      if (d.heroImage) {
+        const hero = document.querySelector('.hero');
+        hero.style.background = `linear-gradient(rgba(15,17,21,.65),rgba(15,17,21,.85)), url('${d.heroImage}') center/cover no-repeat`;
+        hero.style.animation = 'none';
+      }
+
+      // Gallery: data.json ke "gallery" list se
+      const gSec = document.getElementById('gallery');
+      if (d.gallery && d.gallery.length) {
+        document.getElementById('galleryGrid').innerHTML = d.gallery.map(src =>
+          `<div class="item reveal"><img src="${src}" alt="Marathon photo" loading="lazy" onerror="this.parentElement.remove()"></div>`).join('');
+        const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+        document.getElementById('galleryGrid').addEventListener('click', e => {
+          if (e.target.tagName === 'IMG') { lbImg.src = e.target.src; lb.classList.add('open'); }
+        });
+        lb.addEventListener('click', () => lb.classList.remove('open'));
+      } else { gSec.style.display = 'none'; }
+
+      // Countdown
+      const target = new Date(d.dateISO).getTime();
+      const tick = () => {
+        let diff = Math.max(0, target - Date.now());
+        document.getElementById('cd-d').textContent = Math.floor(diff / 864e5);
+        document.getElementById('cd-h').textContent = Math.floor(diff % 864e5 / 36e5);
+        document.getElementById('cd-m').textContent = Math.floor(diff % 36e5 / 6e4);
+        document.getElementById('cd-s').textContent = Math.floor(diff % 6e4 / 1e3);
+      };
+      if (d.dateISO) { tick(); setInterval(tick, 1000); } else { document.getElementById('countdown').style.display = 'none'; }
+
+      reveal();
+    }).catch(() => { document.getElementById('eventName').textContent = 'data.json load nahi hui'; });
+  </script>
+
+</body>
+</html>

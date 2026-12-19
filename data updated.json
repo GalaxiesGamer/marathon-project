@@ -1,0 +1,28 @@
+{
+  "eventName": "City Marathon 2027",
+  "tagline": "Daudo apne sapno ki taraf",
+  "date": "15 March 2027",
+  "dateISO": "2027-03-15T05:30:00+05:30",
+  "venue": "Aapka City Stadium",
+  "registrationOpen": true,
+  "registrationLink": "https://example.com/register",
+  "heroImage": "",
+  "categories": [
+    { "name": "5K Fun Run", "fee": "Rs. 500", "startTime": "6:30 AM" },
+    { "name": "10K Run", "fee": "Rs. 800", "startTime": "6:00 AM" },
+    { "name": "Half Marathon (21K)", "fee": "Rs. 1200", "startTime": "5:30 AM" }
+  ],
+  "gallery": [
+    "images/photo1.jpg",
+    "images/photo2.jpg",
+    "images/photo3.jpg",
+    "images/photo4.jpg"
+  ],
+  "updates": [
+    "Registration 1 March tak khuli hai",
+    "Race kit 13-14 March ko milegi",
+    "Sabhi participants ko medal diya jayega"
+  ],
+  "contact": "Email: info@example.com | Phone: +91 00000 00000",
+  "footer": "© 2027 City Marathon. All rights reserved."
+}
