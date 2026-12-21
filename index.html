@@ -207,7 +207,7 @@ details div{padding:0 26px 24px;color:var(--stone)}
 .center{text-align:center}.center .lead{margin-inline:auto}
 
 /* contact */
-.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:36px}
 .c-card{background:#ffffff0d;border:1px solid #ffffff22;border-radius:var(--radius);padding:26px;text-decoration:none;display:block;transition:transform .3s,background .3s}
 .c-card:hover{transform:translateY(-5px);background:#ffffff18}
 .c-card small{display:block;color:var(--sun-soft);letter-spacing:.16em;text-transform:uppercase;font-weight:700;font-size:.75rem;margin-bottom:8px}
@@ -461,12 +461,12 @@ const CONFIG = {
   },
   categoryOptions: ["Category to be announced"],   // e.g. ["5 KM Fun Run", "10 KM"] once finalised
   payment: {
-    fee: "[FEE]",                 // e.g. "₹499"
-    upiId: "[YOUR-UPI-ID]",       // e.g. "name@bank"
+    fee: "[₹500]",                 // e.g. "₹499"
+    upiId: "[8273287407@mbk]",       // e.g. "name@bank"
     qrImage: "assets/upi-qr-new.jpeg",                  // e.g. "assets/upi-qr.png"  (leave empty to show placeholder)
-    whatsapp: "917906173354" // digits with country code, e.g. "919876543210"
+    whatsapp: "919927576055" // digits with country code, e.g. "919876543210"
   },
-contact: { phone: "+91 7906173354", email: "galaxiesgamer1@gmail.com", whatsapp: "917906173354" },  /* Himalayan photos. Put your licensed images in /assets and set paths here.
+contact: { phone: "+91 8273287407", email: "galaxiesgamer1@gmail.com", whatsapp: "917906173354" },  /* Himalayan photos. Put your licensed images in /assets and set paths here.
      Leave "" to keep the built-in animated mountain scene / slots. */
   images: { hero: "", flagoff: "", experience: "", tshirt: "assets/tshirt.jpg", medal: "assets/medal.jpg", community: "" },
   /* Later: paste a Google Apps Script / Supabase endpoint URL to store registrations. Empty = nothing is stored. */
@@ -505,7 +505,6 @@ const digits = v => (v || "").replace(/\D/g, "");
   const c = CONFIG.contact, wa = digits(c.whatsapp);
   $("#contactCards").innerHTML = [
     ["Phone", c.phone, isPlaceholder(c.phone) ? null : "tel:" + c.phone.replace(/\s/g,"")],
-    ["Email", c.email, isPlaceholder(c.email) ? null : "mailto:" + c.email],
     ["WhatsApp", c.whatsapp, wa && !isPlaceholder(c.whatsapp) ? "https://wa.me/" + wa : null]
   ].map((x,n)=>`<${x[2]?`a href="${x[2]}"`:"div"} class="c-card rv d${n}"><small>${x[0]}</small><strong>${x[1]}</strong></${x[2]?"a":"div"}>`).join("");
 
